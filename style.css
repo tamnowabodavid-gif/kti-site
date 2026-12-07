@@ -194,3 +194,10 @@ a{color:var(--gold)}a:hover{color:var(--gold2)}
 .faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
 .faq[open] summary::after{content:"–"}
 .faq p{padding:0 0 16px;color:var(--soft);line-height:1.65;font-size:15px}
+.socials{display:flex;gap:10px;margin-top:6px}
+.socials a{width:40px;height:40px;border:1px solid #2A3757;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:var(--text)}
+.socials a:hover{border-color:var(--gold);color:var(--gold)}
+.appid{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;max-width:560px}
+.appid img{border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.4);flex:none}
+.appid b{font:700 18px 'Space Grotesk',sans-serif;display:block}
+.appid p:not(.mono){font-size:14px;color:var(--muted);margin-top:2px}
