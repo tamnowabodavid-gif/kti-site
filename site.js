@@ -26,9 +26,10 @@
   var cat = document.getElementById('catalogue');
   if (cat) {
     var filtre = 'all', tri = document.getElementById('tri'), vide = document.getElementById('vide');
-    var items = Array.prototype.slice.call(cat.querySelectorAll('.prod'));
+    var items = [];
     var surMesure = document.getElementById('sur-mesure');
     function maj() {
+      items = Array.prototype.slice.call(cat.querySelectorAll('.prod')).filter(function (el) { if (el.hasAttribute('data-off')) { el.hidden = true; return false; } return true; });
       var vis = items.filter(function (el) {
         var ok = filtre === 'all' || el.getAttribute('data-cat') === filtre;
         el.hidden = !ok; return ok;
@@ -49,30 +50,139 @@
       });
     });
     tri.addEventListener('change', maj);
+    window.ktiBoutique = maj; maj();
   }
 
-  // Formulaire de devis → WhatsApp ou e-mail
-  var form = document.getElementById('devis');
-  if (form) {
-    var via = 'wa';
-    form.querySelectorAll('button[type=submit]').forEach(function (b) {
-      b.addEventListener('click', function () { via = b.getAttribute('data-via'); });
-    });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var f = form.elements, err = document.getElementById('err');
-      if (!f.nom.value.trim() || !f.projet.value.trim()) { err.hidden = false; (f.nom.value.trim() ? f.projet : f.nom).focus(); return; }
-      err.hidden = true;
-      var txt = 'Bonjour KLEIN TECH-INNOVATION,\n\n' +
-        'Nom : ' + f.nom.value.trim() + '\n' +
-        (f.pays.value.trim() ? 'Pays de résidence : ' + f.pays.value.trim() + '\n' : '') +
-        (f.tel.value.trim() ? 'Téléphone / WhatsApp : ' + f.tel.value.trim() + '\n' : '') +
-        'Besoin : ' + f.besoin.value + '\n\n' + f.projet.value.trim();
-      if (via === 'mail') {
-        location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Demande de devis — ' + f.besoin.value) + '&body=' + encodeURIComponent(txt);
-      } else {
-        window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  // ---------- Contenu modifiable depuis la console éditeur (plans, prix, coordonnées, bandeau) ----------
+  var RELAIS = 'https://app.kleintechinnovation.com';
+  function fmt(n) { return String(Math.round(+n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function chiffres(t) { return String(t || '').replace(/\D/g, ''); }
+  function telAff(t) { var d = chiffres(t); if (d.length === 12 && d.indexOf('237') === 0) return '+237 ' + d.slice(3, 4) + ' ' + d.slice(4, 6) + ' ' + d.slice(6, 8) + ' ' + d.slice(8, 10) + ' ' + d.slice(10); return t; }
+  function prixHtml(o) { return fmt(o.prix) + ' FCFA' + (o.ancien ? '<s>' + fmt(o.ancien) + '</s>' : ''); }
+  function imgUrl(x) { return /^(https?:|img\/)/.test(x) ? x : RELAIS + '/site/img/' + encodeURIComponent(x); }
+  function appliquer(c) {
+    if (!c || typeof c !== 'object') return;
+    var co = c.coord || {};
+    // numéros et adresses
+    if (co.wa && chiffres(co.wa) !== WA) {
+      var nw = chiffres(co.wa);
+      document.querySelectorAll('a[href*="wa.me/' + WA + '"]').forEach(function (a) { a.href = a.href.replace('wa.me/' + WA, 'wa.me/' + nw); if (a.textContent.indexOf(telAff(WA)) >= 0) a.lastChild.textContent = a.lastChild.textContent.replace(telAff(WA), telAff(nw)); });
+      WA = nw;
+    }
+    if (co.tel) document.querySelectorAll('a[href^="tel:"]').forEach(function (a) { a.href = 'tel:+' + chiffres(co.tel); if (a.getAttribute('data-k') === 'tel') a.textContent = telAff(co.tel); });
+    if (co.email) document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + co.email; if (a.textContent.indexOf('@') >= 0) a.textContent = co.email; });
+    ['siege', 'bureau', 'momo', 'om'].forEach(function (k) { if (co[k]) document.querySelectorAll('[data-k="' + k + '"]').forEach(function (e) { e.textContent = co[k]; }); });
+    if (co.horaires) document.querySelectorAll('[data-k="horaires"]').forEach(function (e) { e.innerHTML = esc(co.horaires).replace(/\n/g, '<br>'); });
+    // bandeau d'annonce
+    var an = c.annonce || {};
+    if (an.on && an.texte && !document.getElementById('annonce')) {
+      var b = document.createElement('div'); b.id = 'annonce'; b.className = 'annonce';
+      b.innerHTML = '<div class="wrap">' + esc(an.texte) + (an.lien ? ' <a href="' + esc(an.lien) + '">' + esc(an.libelle || 'En savoir plus') + '</a>' : '') + '</div>';
+      document.body.insertBefore(b, document.body.firstChild);
+    }
+    // plans existants : prix, ancien prix, masqué
+    var P = c.plans || {};
+    Object.keys(P).forEach(function (slug) {
+      var o = P[slug] || {};
+      document.querySelectorAll('.prod[data-slug="' + slug + '"]').forEach(function (el) {
+        if (o.visible === false) el.setAttribute('data-off', ''); else el.removeAttribute('data-off');
+        if (o.prix) el.setAttribute('data-price', o.prix);
+      });
+      if (o.prix) document.querySelectorAll('[data-prix="' + slug + '"]').forEach(function (e) { e.innerHTML = prixHtml(o); });
+      var f = document.querySelector('.fiche[data-plan="' + slug + '"]');
+      if (f) {
+        if (o.prix) { var t = document.querySelector('[data-prix-txt]'); if (t) t.textContent = fmt(o.prix) + ' FCFA';
+          document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) { a.href = a.href.replace(/\(\d[\d%C2A0 ]*FCFA\)/, encodeURIComponent('(' + fmt(o.prix) + ' FCFA)')); }); }
+        if (o.visible === false && !document.getElementById('planOff')) { var n = document.createElement('p'); n.id = 'planOff'; n.className = 'note'; n.style.cssText = 'color:#F08A8A;font-weight:600'; n.textContent = "Ce plan n'est plus proposé à la vente pour le moment. Contactez-nous pour un plan similaire.";
+          var inf = f.querySelector('.info'); if (inf) inf.insertBefore(n, inf.children[2] || null); document.querySelectorAll('a[href="#achat"]').forEach(function (a) { a.hidden = true; }); var ac = document.getElementById('achat'); if (ac) ac.hidden = true; }
       }
     });
+    // plans ajoutés depuis la console
+    var N = (c.nouveaux || []).filter(function (x) { return x && x.id && x.visible !== false; });
+    var cat = document.getElementById('catalogue'), sm = document.getElementById('sur-mesure');
+    if (cat && N.length) {
+      N.forEach(function (x) {
+        if (cat.querySelector('.prod[data-slug="' + x.id + '"]')) return;
+        var a = document.createElement('article'); a.className = 'prod'; a.setAttribute('data-slug', x.id); a.setAttribute('data-cat', x.cat || 'plain'); a.setAttribute('data-price', x.prix || 0); a.setAttribute('data-ch', x.ch || 0);
+        a.innerHTML = '<div class="im"><img src="' + esc(imgUrl((x.imgs || [])[0] || 'img/d601-1.webp')) + '" alt="Vue 3D — ' + esc(x.titre) + '" loading="lazy"><p class="mono tag">' + esc(x.type || '') + '</p></div>' +
+          '<div class="bd"><p class="mono ref">Réf. ' + esc(x.ref || '') + '</p><h2 class="h3">' + esc(x.titre) + '</h2><p class="sp">' + esc(x.spec || '') + '</p><p class="note">' + esc(x.note || '') + '</p>' +
+          '<div class="ft"><p class="price">' + prixHtml(x) + '</p><a class="btn btn-red" href="plan.html?id=' + encodeURIComponent(x.id) + '">Voir le plan</a></div></div>';
+        cat.insertBefore(a, sm);
+      });
+    }
+    if (window.ktiBoutique) window.ktiBoutique();
+    // page d'un plan ajouté
+    var pd = document.getElementById('planDyn');
+    if (pd) {
+      var id = new URLSearchParams(location.search).get('id'), x = (c.nouveaux || []).filter(function (y) { return y.id === id; })[0];
+      var set = function (k, h) { document.querySelectorAll('[data-d="' + k + '"]').forEach(function (e) { e.innerHTML = h; }); };
+      if (!x || x.visible === false) { pd.hidden = true; document.querySelector('[data-d="absent"]').hidden = false; return; }
+      document.title = x.titre + ' — Réf. ' + x.ref + ' | KLEIN TECH-INNOVATION';
+      set('ref', esc(x.ref)); set('ref2', esc(x.ref)); set('type', esc((x.type || '') + ' · Réf. ' + (x.ref || ''))); set('titre', esc(x.titre)); set('prix', prixHtml(x)); set('prix2', fmt(x.prix) + ' FCFA'); set('pitch', esc(x.pitch || x.spec || ''));
+      set('specs', (x.specs || []).map(function (s) { return '<p>' + esc(s[0]) + '</p><p>' + esc(s[1]) + '</p>'; }).join(''));
+      var im = (x.imgs || []).map(imgUrl), v = document.getElementById('vue');
+      if (im[0]) { v.src = im[0]; v.alt = 'Vue 3D — ' + x.titre; }
+      set('thumbs', im.map(function (u, i) { return '<button type="button" data-full="' + esc(u) + '"' + (i ? '' : ' aria-current="true"') + '><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join(''));
+      document.querySelectorAll('[data-d="thumbs"] button').forEach(function (b) { b.addEventListener('click', function () { v.src = b.getAttribute('data-full'); document.querySelectorAll('[data-d="thumbs"] button').forEach(function (y) { y.removeAttribute('aria-current'); }); b.setAttribute('aria-current', 'true'); }); });
+      var w = document.querySelector('[data-d="wa"]'); if (w) w.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Bonjour, je souhaite acheter le plan ' + x.ref + ' — ' + x.titre + ' (' + fmt(x.prix) + ' FCFA). Voici ma preuve de paiement :');
+    }
   }
+  try { var cache = JSON.parse(localStorage.getItem('kti_site') || 'null'); if (cache) appliquer(cache); } catch (e) {}
+  fetch(RELAIS + '/site').then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+    if (!c) return; try { localStorage.setItem('kti_site', JSON.stringify(c)); } catch (e) {}
+    if (!document.getElementById('annonce') || !(c.annonce || {}).on) { var a = document.getElementById('annonce'); if (a) a.remove(); }
+    appliquer(c);
+  }).catch(function () {});
+
+  // ---------- Formulaires (demande de service, entreprise testeuse) : envoyés à l'équipe ----------
+  function alleger(f) {
+    return new Promise(function (ok) {
+      if (f.type === 'application/pdf') { if (f.size > 320000) return ok({ err: f.name + ' : PDF trop lourd (300 Ko maximum). Envoyez-le sur WhatsApp.' }); var r = new FileReader(); r.onload = function () { ok({ d: r.result }); }; r.readAsDataURL(f); return; }
+      if (!/^image\//.test(f.type)) return ok({ err: f.name + ' : format non pris en charge.' });
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () {
+        var essai = function (cote, q) { var k = Math.min(1, cote / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); return cv.toDataURL('image/jpeg', q); };
+        var d = essai(1600, .75); if (d.length > 440000) d = essai(1200, .62); if (d.length > 440000) d = essai(900, .55); URL.revokeObjectURL(u); ok({ d: d });
+      };
+      im.onerror = function () { ok({ err: f.name + ' : image illisible.' }); }; im.src = u;
+    });
+  }
+  document.querySelectorAll('form[data-kti-form]').forEach(function (form) {
+    var type = form.getAttribute('data-kti-form'), err = form.querySelector('[data-err]'), btn = form.querySelector('button[type=submit]');
+    function erreur(t, champ) { err.textContent = t; err.hidden = false; if (champ) champ.focus(); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); err.hidden = true;
+      var f = form.elements, o = { type: type, page: location.pathname };
+      Array.prototype.forEach.call(f, function (el) { if (el.name && el.type !== 'file' && el.type !== 'submit') o[el.name] = el.value.trim(); });
+      if (type === 'service') {
+        if (!o.nom) return erreur('Indiquez votre nom.', f.nom);
+        if (!o.description) return erreur('Décrivez votre projet en quelques mots.', f.description);
+      } else {
+        if (!o.entreprise) return erreur("Indiquez le nom de l'entreprise.", f.entreprise);
+        if (!o.email) return erreur("Indiquez l'e-mail du gérant : ce sera son identifiant.", f.email);
+      }
+      if (!o.tel && !o.whatsapp && !o.email) return erreur('Indiquez au moins un téléphone ou un e-mail pour que nous puissions vous répondre.', f.tel);
+      if (o.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) return erreur("L'adresse e-mail n'est pas valide.", f.email);
+      var fichiers = f.pj ? Array.prototype.slice.call(f.pj.files || []) : [];
+      if (fichiers.length > 3) return erreur('3 pièces jointes au maximum.', f.pj);
+      btn.disabled = true; var lib = btn.textContent; btn.textContent = 'Envoi en cours…';
+      Promise.all(fichiers.map(alleger)).then(function (R) {
+        var bad = R.filter(function (x) { return x.err; })[0]; if (bad) throw { msg: bad.err };
+        o.pj = R.map(function (x) { return x.d; });
+        return fetch(RELAIS + '/formulaire', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); });
+      }).then(function (r) {
+        if (!r || !r.ok) throw { msg: (r && r.err) || "L'envoi a échoué." };
+        var resume = type === 'service' ? 'Bonjour KLEIN TECH-INNOVATION, je viens d\'envoyer une demande sur votre site (réf. ' + r.id + ') : ' + (o.service || '') + ', ' + (o.ville || '') + '.'
+          : 'Bonjour, mon entreprise ' + o.entreprise + ' vient de s\'inscrire comme entreprise testeuse (réf. ' + r.id + ').';
+        form.innerHTML = '<div class="full stack" style="gap:12px"><p class="mono">// Demande envoyée</p><p style="font:700 24px \'Space Grotesk\',sans-serif">Merci, c\'est bien reçu.</p>' +
+          '<p class="muted" style="line-height:1.6">Notre équipe vous répond rapidement, du lundi au samedi. Votre référence : <b style="color:var(--text)">' + esc(r.id) + '</b>.</p>' +
+          '<a class="btn btn-wa" style="align-self:flex-start" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(resume) + '" rel="noopener">Nous prévenir sur WhatsApp</a></div>';
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }).catch(function (x) {
+        btn.disabled = false; btn.textContent = lib;
+        erreur(((x && x.msg) || "L'envoi a échoué : vérifiez votre connexion.") + ' Vous pouvez aussi nous écrire sur WhatsApp.');
+      });
+    });
+  });
 })();

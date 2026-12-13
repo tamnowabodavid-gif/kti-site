@@ -201,3 +201,8 @@ a{color:var(--gold)}a:hover{color:var(--gold2)}
 .appid img{border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.4);flex:none}
 .appid b{font:700 18px 'Space Grotesk',sans-serif;display:block}
 .appid p:not(.mono){font-size:14px;color:var(--muted);margin-top:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.annonce{background:var(--gold);color:#111;font-weight:600;font-size:14px;padding:10px 0;text-align:center}.annonce a{color:#111;text-decoration:underline}
+.field .note{font-weight:400}
+.field input[type=file]{padding:10px 12px}
+[hidden]{display:none!important}

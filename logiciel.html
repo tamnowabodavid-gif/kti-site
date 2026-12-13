@@ -112,10 +112,30 @@
 </div></section>
 <script>fetch('https://app.kleintechinnovation.com/maj').then(r=>r.json()).then(d=>{if(d.tag_name)document.getElementById('dlVer').textContent='Version '+String(d.tag_name).replace(/^v/,'')+' · Android : autorisez l’installation depuis votre navigateur si le téléphone le demande.'}).catch(()=>{})</script>
 
-<section class="sec"><div class="wrap"><div class="band">
-<div><p style="font:700 clamp(24px,3vw,30px) 'Space Grotesk',sans-serif">Programme entreprises testeuses</p><p class="muted" style="margin-top:8px;line-height:1.6">Nous ouvrons l'application à quelques entreprises du BTP, de l'électricité et du solaire. Essai gratuit prolongé et accompagnement à la prise en main, en échange de vos retours.</p></div>
-<div class="btn-row"><a class="btn btn-gold" href="https://wa.me/237697928195?text=Bonjour%2C%20mon%20entreprise%20souhaite%20tester%20l%27application%20GESTION%20D%27ENTREPRISE.%20Nom%20de%20l%27entreprise%20%3A%20...%20Activit%C3%A9%20%3A%20...%20Nombre%20d%27employ%C3%A9s%20%3A%20..." rel="noopener">Devenir testeur</a><a class="btn btn-line" href="https://wa.me/237697928195?text=Bonjour%2C%20j%27aimerais%20une%20d%C3%A9monstration%20de%20l%27application%20GESTION%20D%27ENTREPRISE." rel="noopener">Demander une démo</a></div>
-</div></div></section>
+<section class="sec" id="testeuses"><div class="wrap split" style="align-items:flex-start">
+<div class="stack" style="flex:1 1 320px"><p class="mono">// Programme entreprises testeuses</p><h2 class="h2">Testez GESTION D'ENTREPRISE dans votre entreprise.</h2>
+<p class="muted" style="line-height:1.6">Nous ouvrons l'application à quelques entreprises du BTP, de l'électricité et du solaire : 14 jours d'essai complet, accompagnement à la prise en main, en échange de vos retours.</p>
+<div class="btn-row"><a class="btn btn-line" href="https://wa.me/237697928195?text=Bonjour%2C%20j%27aimerais%20une%20d%C3%A9monstration%20de%20l%27application%20GESTION%20D%27ENTREPRISE." rel="noopener">Demander une démo sur WhatsApp</a></div></div>
+<form class="form" data-kti-form="essai" style="flex:1 1 560px" novalidate>
+<label class="field full">Nom de l'entreprise *<input name="entreprise" type="text" autocomplete="organization" required></label>
+<label class="field">Secteur d'activité<select name="secteur"><option>BTP / construction</option><option>Électricité</option><option>Énergie solaire</option><option>Bureau d'études / architecture</option><option>Immobilier / location</option><option>Plomberie / finitions</option><option>Autre</option></select></label>
+<label class="field">Nombre d'employés<select name="employes"><option></option><option>1 à 5</option><option>6 à 20</option><option>21 à 50</option><option>Plus de 50</option></select></label>
+<label class="field">Ville<input name="ville" type="text"></label>
+<label class="field">Pays<input name="pays" type="text" value="Cameroun" autocomplete="country-name"></label>
+<label class="field">Nom du gérant / responsable<input name="gerant" type="text" autocomplete="name"></label>
+<label class="field">Fonction<input name="fonction" type="text" placeholder="Gérant, directeur technique…"></label>
+<label class="field">E-mail (identifiant du gérant) *<input name="email" type="email" autocomplete="email"></label>
+<label class="field">Téléphone *<input name="tel" type="tel" autocomplete="tel"></label>
+<label class="field">WhatsApp<input name="whatsapp" type="tel" placeholder="si différent"></label>
+<label class="field">Formule envisagée<select name="formule"><option>Je ne sais pas encore</option><option>Petite équipe (jusqu’à 5 utilisateurs)</option><option>Équipe moyenne (jusqu’à 15)</option><option>Grande équipe (plus de 15)</option></select></label>
+<label class="field full">Vos besoins<textarea name="besoins" placeholder="Devis, suivi de chantier, stock, pointage et paie, location de biens…"></textarea></label>
+<label class="field full">Comment nous avez-vous connus ?<select name="source"><option></option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>LinkedIn</option><option>WhatsApp</option><option>Recherche Google</option><option>Bouche à oreille</option><option>Autre</option></select></label>
+<label class="hp" aria-hidden="true">Site web<input name="site_web" tabindex="-1" autocomplete="off"></label>
+<p class="note full" data-err role="alert" hidden style="color:#F08A8A"></p>
+<button class="btn btn-gold full" type="submit">Devenir entreprise testeuse</button>
+<p class="note full">Nous vous recontactons pour créer votre espace et vous envoyer votre code entreprise.</p>
+</form>
+</div></section>
 </main>
 <footer class="foot">
 <div class="wrap">

@@ -43,7 +43,7 @@
 </header>
 <main id="contenu">
 <div class="wrap"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="boutique.html">Boutique de plans</a><span aria-hidden="true">/</span><span style="color:var(--text)">KTI-D602</span></nav>
-<div class="fiche">
+<div class="fiche" data-plan="d602" data-ref="KTI-D602" data-titre="Villa de grand standing">
 <div class="pics">
 <img class="main-pic" id="vue" src="img/d602-1.webp" alt="Vue 3D — Villa de grand standing" fetchpriority="high">
 <div class="thumbs"><button type="button" data-full="img/d602-1.webp" aria-label="Afficher la vue 3D 1" aria-current="true"><img src="img/d602-1-s.webp" alt="" loading="lazy"></button><button type="button" data-full="img/d602-2.webp" aria-label="Afficher la vue 3D 2"><img src="img/d602-2-s.webp" alt="" loading="lazy"></button><button type="button" data-full="img/d602-3.webp" aria-label="Afficher la vue 3D 3"><img src="img/d602-3-s.webp" alt="" loading="lazy"></button><button type="button" data-full="img/d602-4.webp" aria-label="Afficher la vue 3D 4"><img src="img/d602-4-s.webp" alt="" loading="lazy"></button></div>
@@ -51,7 +51,7 @@
 <div class="info">
 <p class="mono">Duplex R+1 · Réf. KTI-D602</p>
 <h1 style="font-size:clamp(32px,4vw,44px)">Villa de grand standing</h1>
-<p class="price" style="font-size:34px">150 000 FCFA</p>
+<p class="price" style="font-size:34px" data-prix="d602">150 000 FCFA</p>
 <p style="color:var(--soft);line-height:1.65">Notre plan le plus prestigieux : grandes baies, séjour VIP, suite principale, magasin et espace piscine pour une villa de grand standing.</p>
 <div class="specs"><p>Niveaux</p><p>R+1 (duplex)</p><p>Chambres</p><p>6, dont 1 suite principale</p><p>Séjour</p><p>Séjour VIP + salle à manger</p><p>Bureau</p><p>Oui</p><p>Garage / magasin</p><p>Oui</p><p>Extérieurs</p><p>Terrasses, espace piscine</p><p>Surface de plancher</p><p>≈ 370 m²</p></div>
 
@@ -68,8 +68,8 @@
 <ul style="padding-left:20px;color:var(--soft);line-height:1.8"><li>Plan de masse</li><li>Plans de fondation</li><li>Distribution cotée RDC et étage</li><li>Plan de toiture</li><li>Coupes et façades</li><li>Perspectives 3D</li></ul>
 <div class="pay" id="achat">
 <p style="font-weight:700;font-size:18px">Acheter ce plan</p>
-<p class="muted" style="font-size:14px;line-height:1.6">1. Envoyez <b style="color:var(--text)">150 000 FCFA</b> par mobile money en indiquant la référence <b style="color:var(--text)">KTI-D602</b>.</p>
-<div class="nums"><div><p class="mono" style="color:#FFCC00">MTN MoMo</p><b>671 87 67 21</b></div><div><p class="mono" style="color:#FF7900">Orange Money</p><b>693 17 27 80</b></div></div>
+<p class="muted" style="font-size:14px;line-height:1.6">1. Envoyez <b style="color:var(--text)" data-prix-txt>150 000 FCFA</b> par mobile money en indiquant la référence <b style="color:var(--text)">KTI-D602</b>.</p>
+<div class="nums"><div><p class="mono" style="color:#FFCC00">MTN MoMo</p><b data-k="momo">671 87 67 21</b></div><div><p class="mono" style="color:#FF7900">Orange Money</p><b data-k="om">693 17 27 80</b></div></div>
 <p class="muted" style="font-size:14px;line-height:1.6">2. Envoyez la preuve de paiement sur WhatsApp. Le gérant valide et vous envoie le dossier complet en PDF, à votre nom.</p>
 <a class="btn btn-wa" href="https://wa.me/237697928195?text=Bonjour%2C%20je%20souhaite%20acheter%20le%20plan%20KTI-D602%20%E2%80%94%20Villa%20de%20grand%20standing%20%28150%20000%20FCFA%29.%20Voici%20ma%20preuve%20de%20paiement%20%3A" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.6 1.9 3.4 3.6 4.1l1.2-1 1.7.8c-.2 1-1 1.6-2 1.6-2.7-.2-5.6-3-5.7-5.7 0-1 .6-1.8 1.6-2l.8 1.7z" fill="currentColor" stroke="none"/></svg>Envoyer ma preuve de paiement</a>
 <p class="note">Vous êtes à l'étranger ? Écrivez-nous d'abord : nous vous indiquons le moyen de paiement le plus simple depuis votre pays.</p>
@@ -80,34 +80,34 @@
 <section class="sec">
 <div class="wrap"><div class="band"><div><p style="font:700 clamp(24px,3vw,32px) 'Space Grotesk',sans-serif">Faites construire ce plan par nos équipes.</p><p class="muted" style="margin-top:6px">Devis détaillé, réalisation et suivi de chantier en photos, même depuis l'étranger.</p></div><div class="btn-row"><a class="btn btn-gold" href="https://wa.me/237697928195?text=Bonjour%2C%20je%20souhaite%20un%20devis%20de%20construction%20pour%20le%20plan%20KTI-D602%20%E2%80%94%20Villa%20de%20grand%20standing.%20Ville%20/%20terrain%20%3A%20..." rel="noopener">Demander un devis de construction</a></div></div></div>
 </section>
-<section class="sec alt"><div class="wrap"><div class="sec-head"><h2 class="h2" style="font-size:34px">Plans similaires</h2><a href="boutique.html" style="font-weight:600">Toute la boutique →</a></div><div class="products"><article class="prod" data-cat="duplex" data-price="105000" data-ch="6">
+<section class="sec alt"><div class="wrap"><div class="sec-head"><h2 class="h2" style="font-size:34px">Plans similaires</h2><a href="boutique.html" style="font-weight:600">Toute la boutique →</a></div><div class="products"><article class="prod" data-slug="d601" data-cat="duplex" data-price="105000" data-ch="6">
 <div class="im"><img src="img/d601-1.webp" srcset="img/d601-1-s.webp 800w, img/d601-1.webp 1600w" sizes="(max-width:760px) 100vw, 33vw" alt="Vue 3D — Villa duplex avec garage" loading="lazy" decoding="async"><p class="mono tag">Duplex R+1</p></div>
 <div class="bd">
 <p class="mono ref">Réf. KTI-D601</p>
 <h3 class="h3">Villa duplex avec garage</h3>
 <p class="sp">6 chambres · 4 SDB · bureau · salle d'étude</p>
 <p class="note">Séjour VIP, garage, grandes terrasses</p>
-<div class="ft"><p class="price">105 000 FCFA</p><a class="btn btn-red" href="plan-d601.html">Voir le plan</a></div>
+<div class="ft"><p class="price" data-prix="d601">105 000 FCFA</p><a class="btn btn-red" href="plan-d601.html">Voir le plan</a></div>
 </div>
 </article>
-<article class="prod" data-cat="plain" data-price="50000" data-ch="3">
+<article class="prod" data-slug="p301" data-cat="plain" data-price="50000" data-ch="3">
 <div class="im"><img src="img/p301-1.webp" srcset="img/p301-1-s.webp 800w, img/p301-1.webp 1600w" sizes="(max-width:760px) 100vw, 33vw" alt="Vue 3D — Villa 3 chambres avec suite parentale" loading="lazy" decoding="async"><p class="mono tag">Plain-pied</p></div>
 <div class="bd">
 <p class="mono ref">Réf. KTI-P301</p>
 <h3 class="h3">Villa 3 chambres avec suite parentale</h3>
 <p class="sp">3 chambres · 2 SDB · dressing · 120 m²</p>
 <p class="note">Budget de construction estimé : ≈ 24 M FCFA</p>
-<div class="ft"><p class="price">50 000 FCFA</p><a class="btn btn-red" href="plan-p301.html">Voir le plan</a></div>
+<div class="ft"><p class="price" data-prix="p301">50 000 FCFA</p><a class="btn btn-red" href="plan-p301.html">Voir le plan</a></div>
 </div>
 </article>
-<article class="prod" data-cat="plain" data-price="50000" data-ch="3">
+<article class="prod" data-slug="p302" data-cat="plain" data-price="50000" data-ch="3">
 <div class="im"><img src="img/p302-1.webp" srcset="img/p302-1-s.webp 800w, img/p302-1.webp 1600w" sizes="(max-width:760px) 100vw, 33vw" alt="Vue 3D — Villa 3 chambres, variante contemporaine" loading="lazy" decoding="async"><p class="mono tag">Plain-pied</p></div>
 <div class="bd">
 <p class="mono ref">Réf. KTI-P302</p>
 <h3 class="h3">Villa 3 chambres, variante contemporaine</h3>
 <p class="sp">3 chambres · 2 SDB · séjour + SAM · 120 m²</p>
 <p class="note">Façades épurées, toiture rouge</p>
-<div class="ft"><p class="price">50 000 FCFA</p><a class="btn btn-red" href="plan-p302.html">Voir le plan</a></div>
+<div class="ft"><p class="price" data-prix="p302">50 000 FCFA</p><a class="btn btn-red" href="plan-p302.html">Voir le plan</a></div>
 </div>
 </article>
 </div></div></section>
