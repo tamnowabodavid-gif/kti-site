@@ -25,6 +25,20 @@
     });
   });
 
+  // Vidéos YouTube : image d'aperçu, le lecteur ne se charge qu'au toucher
+  document.querySelectorAll('.yt[data-yt]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.getAttribute('data-yt')) + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('data-titre') || 'Vidéo KLEIN TECH-INNOVATION';
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      f.className = 'yt-frame';
+      b.replaceWith(f);
+      f.focus();
+    });
+  });
+
   // Filtres et tri de la boutique
   var cat = document.getElementById('catalogue');
   if (cat) {
