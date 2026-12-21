@@ -36,6 +36,7 @@ a{color:var(--gold)}a:hover{color:var(--gold2)}
 .btn-line{background:transparent;border-color:var(--text);color:var(--text)}.btn-line:hover{color:var(--gold);border-color:var(--gold)}
 .btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#249459;color:#fff}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:480px){.btn{max-width:100%;white-space:normal;text-align:center;line-height:1.25;padding-top:10px;padding-bottom:10px}}
 
 /* En-tête */
 .top{position:sticky;top:0;z-index:50;background:rgba(7,11,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
