@@ -65,9 +65,13 @@ a{color:var(--gold)}a:hover{color:var(--gold2)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 30%,rgba(7,11,22,.55) 62%,rgba(7,11,22,.1))}
 .hero .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:72px}
 @media (max-width:760px){
-  .hero>img{width:100%;opacity:.45}
-  .hero::after{background:linear-gradient(180deg,rgba(7,11,22,.55),var(--bg) 92%)}
-  .hero .wrap{padding-top:64px}
+  /* téléphone : la photo s'affiche en grand, en couleur, au-dessus du texte */
+  .hero>img{position:relative;width:100%;height:auto;aspect-ratio:5/4;object-position:center;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+  .hero::after{display:none}
+  .hero .wrap{padding-top:0;margin-top:-28px;padding-bottom:56px}
+  .hero .strip{display:none}
+  .sec{padding:60px 0}
+  .page-head{padding:52px 0 40px}
 }
 .page-head{padding:72px 0 56px;border-bottom:1px solid var(--line2)}
 
@@ -207,3 +211,14 @@ a{color:var(--gold)}a:hover{color:var(--gold2)}
 .field .note{font-weight:400}
 .field input[type=file]{padding:10px 12px}
 [hidden]{display:none!important}
+@media (max-width:760px){
+  /* accueil plus court sur téléphone : expertises en 2 colonnes, plans en rangée à faire défiler */
+  .cards-compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cards-compact .card{padding:16px;gap:6px}
+  .cards-compact .card .h3{font-size:18px!important}
+  .cards-compact .card p.d{display:none}
+  .products-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scroll-padding:0 20px}
+  .products-row>.prod{flex:0 0 84%;scroll-snap-align:start}
+  .steps>div{display:grid;grid-template-columns:52px 1fr;column-gap:10px;row-gap:2px;padding:18px 0 0}
+  .steps .n{grid-row:span 2;font-size:28px;line-height:1.1}
+}
