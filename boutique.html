@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221">
+<link rel="stylesheet" href="style.css?v=20261221-2">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -45,7 +45,7 @@
 <p class="mono">// Boutique de plans</p>
 <h1 class="h1" style="font-size:clamp(38px,6vw,60px);max-width:860px">Des plans prêts à construire, signés par nos architectes.</h1>
 <p class="lead">Explorez chaque projet en 3D et sa distribution. Après paiement par mobile money, vous recevez le dossier complet — ou nous l'adaptons à votre terrain.</p>
-<div class="strip" style="max-width:920px;margin-top:6px">
+<div class="strip head-strip" style="max-width:920px;margin-top:6px">
 <div style="background:var(--card)"><p class="mono">Paiement</p><b>Orange Money · MTN MoMo</b></div>
 <div style="background:var(--card)"><p class="mono">Livraison</p><b>Dossier PDF à votre nom</b></div>
 <div style="background:var(--card)"><p class="mono">Service</p><b>Personnalisation par le gérant</b></div>
@@ -53,14 +53,20 @@
 </div></section>
 <section class="sec" style="padding-top:36px">
 <div class="wrap">
-<div class="filters">
-<div role="group" aria-label="Type de plan" class="btn-row" style="gap:8px">
+<div class="filters" id="filtres">
+<div class="f-row">
+<p class="mono f-lab" id="f-lab">Filtrer</p>
+<div role="group" aria-labelledby="f-lab" class="f-chips">
 <button type="button" class="fbtn" data-f="all" aria-pressed="true">Tous</button>
 <button type="button" class="fbtn" data-f="plain" aria-pressed="false">Plain-pied</button>
 <button type="button" class="fbtn" data-f="duplex" aria-pressed="false">Duplex R+1</button>
 <button type="button" class="fbtn" data-f="immeuble" aria-pressed="false">Immeubles</button>
 </div>
-<label class="field" style="color:var(--muted)">Trier par<select id="tri"><option value="def">Nos suggestions</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></label>
+</div>
+<div class="f-row f-end">
+<p class="f-nb" id="nb" aria-live="polite"></p>
+<label class="f-tri">Trier<select id="tri"><option value="def">Nos suggestions</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></label>
+</div>
 </div>
 <div class="products" id="catalogue">
 <article class="prod" data-slug="p301" data-cat="plain" data-price="50000" data-ch="3">
@@ -143,7 +149,7 @@
 <p class="note" id="vide" hidden style="margin-top:20px">Aucun plan dans cette catégorie pour l'instant — demandez un plan sur mesure.</p>
 </div>
 </section>
-<section class="sec alt">
+<section class="sec light">
 <div class="wrap stack" style="gap:32px">
 <p class="mono">// Comment acheter</p>
 <h2 class="h2">Quatre étapes, aucune surprise.</h2>
@@ -154,6 +160,19 @@
 <div><p class="n">04</p><b>Faites-le construire</b><p>Adaptation au terrain, devis et réalisation par nos équipes.</p></div>
 </div>
 <p class="note">En achetant, vous acceptez nos <a href="conditions.html">conditions de vente</a> : un plan acheté = une construction.</p>
+</div>
+</section>
+<section class="sec" id="faq">
+<div class="wrap split" style="align-items:flex-start">
+<div class="stack"><p class="mono">// Questions fréquentes</p><h2 class="h2">Avant d'acheter ou de construire.</h2><p class="lead">Permis, délais, terrain, modifications, paiement depuis l'étranger : les réponses aux questions qu'on nous pose le plus.</p><a class="btn btn-wa" href="https://wa.me/237697928195?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20les%20plans%20%3A%20" rel="noopener" style="align-self:flex-start">Poser une autre question</a></div>
+<div class="stack" style="gap:10px">
+<details class="faq"><summary>Le plan suffit-il pour le permis de bâtir ?</summary><p>Le dossier complet contient les pièces graphiques demandées pour le permis : plan de masse, fondations, distribution cotée, toiture, coupes et façades. Les pièces administratives (titre foncier, formulaires) restent à votre charge et les exigences varient selon la commune. Sur devis, nous adaptons le plan à votre terrain et préparons le dossier de permis avec vous.</p></details>
+<details class="faq"><summary>Quels sont les délais ?</summary><p>Pour un plan du catalogue, le dossier PDF vous est envoyé dès que le gérant a vérifié votre paiement. Pour une adaptation, un plan sur mesure ou une construction, le délai figure dans le devis, avec un planning prévisionnel des travaux.</p></details>
+<details class="faq"><summary>Ce plan convient-il à mon terrain ?</summary><p>Chaque fiche indique l'emprise au sol de la maison : comparez-la aux dimensions de votre terrain, en laissant les reculs exigés par votre commune. Le plus simple : envoyez-nous sur WhatsApp les dimensions et la ville du terrain, le gérant vous dit quel plan convient. Nous recommandons aussi une étude de sol avant les travaux.</p></details>
+<details class="faq"><summary>Puis-je modifier un plan ?</summary><p>Oui : ajouter une chambre, agrandir un séjour, changer une façade… Les modifications font l'objet d'un devis séparé, que vous validez avant que nous commencions. Le plan modifié reste soumis à la même licence : une construction par achat.</p></details>
+<details class="faq"><summary>Comment payer depuis l'étranger ?</summary><p>Les plans se paient par Orange Money ou MTN MoMo. Si vous êtes hors du Cameroun, écrivez-nous d'abord : nous vous indiquons le moyen le plus simple depuis votre pays. Pour une construction, vous payez par tranches selon le devis signé, et chaque dépense reste consultable en ligne.</p></details>
+<details class="faq"><summary>Puis-je suivre le chantier à distance ?</summary><p>Oui. Rapports, photos, achats et reçus sont consultables en ligne à chaque étape, et les devis, contrats et procès-verbaux se signent sans vous déplacer. <a href="diaspora.html">Construire depuis l'étranger</a>.</p></details>
+</div>
 </div>
 </section>
 </main>
@@ -170,6 +189,6 @@
 </div>
 </footer>
 <a class="wa-float" href="https://wa.me/237697928195?text=Bonjour%20KLEIN%20TECH-INNOVATION%2C%20" rel="noopener" aria-label="Écrire sur WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5l-.6-.3z"/></svg></a>
-<script src="site.js?v=20261221" defer></script>
+<script src="site.js?v=20261221-2" defer></script>
 </body>
 </html>
