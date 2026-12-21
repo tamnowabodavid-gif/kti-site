@@ -16,7 +16,10 @@
   var vue = document.getElementById('vue');
   document.querySelectorAll('.thumbs button').forEach(function (b) {
     b.addEventListener('click', function () {
-      vue.src = b.getAttribute('data-full');
+      var full = b.getAttribute('data-full'), petite = b.querySelector('img');
+      // fiches fixes : la version légère sert sur téléphone, la grande sur écran large
+      if (vue.hasAttribute('srcset') && petite) vue.srcset = petite.getAttribute('src') + ' 800w, ' + full + ' ' + (vue.getAttribute('width') || 1600) + 'w';
+      vue.src = full;
       document.querySelectorAll('.thumbs button').forEach(function (x) { x.removeAttribute('aria-current'); });
       b.setAttribute('aria-current', 'true');
     });
