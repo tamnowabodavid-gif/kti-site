@@ -45,7 +45,7 @@
 <p class="mono">// Boutique de plans</p>
 <h1 class="h1" style="font-size:clamp(38px,6vw,60px);max-width:860px">Des plans prêts à construire, signés par nos architectes.</h1>
 <p class="lead">Explorez chaque projet en 3D et sa distribution. Après paiement par mobile money, vous recevez le dossier complet — ou nous l'adaptons à votre terrain.</p>
-<div class="strip" style="max-width:920px;margin-top:6px">
+<div class="strip head-strip" style="max-width:920px;margin-top:6px">
 <div style="background:var(--card)"><p class="mono">Paiement</p><b>Orange Money · MTN MoMo</b></div>
 <div style="background:var(--card)"><p class="mono">Livraison</p><b>Dossier PDF à votre nom</b></div>
 <div style="background:var(--card)"><p class="mono">Service</p><b>Personnalisation par le gérant</b></div>
@@ -53,14 +53,20 @@
 </div></section>
 <section class="sec" style="padding-top:36px">
 <div class="wrap">
-<div class="filters">
-<div role="group" aria-label="Type de plan" class="btn-row" style="gap:8px">
+<div class="filters" id="filtres">
+<div class="f-row">
+<p class="mono f-lab" id="f-lab">Filtrer</p>
+<div role="group" aria-labelledby="f-lab" class="f-chips">
 <button type="button" class="fbtn" data-f="all" aria-pressed="true">Tous</button>
 <button type="button" class="fbtn" data-f="plain" aria-pressed="false">Plain-pied</button>
 <button type="button" class="fbtn" data-f="duplex" aria-pressed="false">Duplex R+1</button>
 <button type="button" class="fbtn" data-f="immeuble" aria-pressed="false">Immeubles</button>
 </div>
-<label class="field" style="color:var(--muted)">Trier par<select id="tri"><option value="def">Nos suggestions</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></label>
+</div>
+<div class="f-row f-end">
+<p class="f-nb" id="nb" aria-live="polite"></p>
+<label class="f-tri">Trier<select id="tri"><option value="def">Nos suggestions</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></label>
+</div>
 </div>
 <div class="products" id="catalogue">
 <article class="prod" data-slug="p301" data-cat="plain" data-price="50000" data-ch="3">

@@ -44,6 +44,8 @@
       });
       ordre.forEach(function (el) { cat.insertBefore(el, surMesure); });
       vide.hidden = vis.length > 0;
+      var nb = document.getElementById('nb');
+      if (nb) nb.textContent = vis.length + (vis.length > 1 ? ' plans' : ' plan');
     }
     document.querySelectorAll('.fbtn').forEach(function (b) {
       b.addEventListener('click', function () {
