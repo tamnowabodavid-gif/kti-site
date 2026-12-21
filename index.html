@@ -19,8 +19,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221-4">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261221-5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "KLEIN TECH-INNOVATION", "description": "Architecture, vues 3D, génie civil, électricité, énergie solaire et logiciel de gestion BTP au Cameroun.", "url": "https://kleintechinnovation.com", "logo": "https://kleintechinnovation.com/img/logo.png", "image": "https://kleintechinnovation.com/img/d602-1.webp", "telephone": "+237697928195", "email": "contact@kleintechinnovation.com", "address": {"@type": "PostalAddress", "streetAddress": "Nyalla", "addressLocality": "Douala", "addressRegion": "Littoral", "addressCountry": "CM"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00"}], "foundingDate": "2019-10", "sameAs": ["https://www.facebook.com/kleintechinnovation", "https://www.instagram.com/kleintechinnovation", "https://www.tiktok.com/@kleintechinnovation", "https://www.linkedin.com/company/kleintechinnovation", "https://www.youtube.com/@kleintech-innovation172"], "areaServed": ["CM", "Afrique", "Diaspora"]}</script>
 </head>
 <body>
@@ -42,23 +42,34 @@
 </div>
 </header>
 <main id="contenu">
-<section class="hero">
-<img fetchpriority="high" src="img/d602-1.webp" srcset="img/d602-1-s.webp 800w, img/d602-1.webp 1600w" sizes="100vw" alt="Villa de standing conçue par KLEIN TECH-INNOVATION, vue 3D" width="1600" height="900">
-<div class="wrap stack" style="gap:26px">
-<p class="mono">// Architecture · Ingénierie · Énergie · Logiciel — Douala, depuis 2019</p>
-<h1 class="h1" style="line-height:.98;max-width:720px">Concevoir.<br>Bâtir.<br><span style="color:var(--gold)">Piloter.</span></h1>
-<p class="lead" style="max-width:560px">Nous dessinons la maison de vos rêves, nous la construisons, et nous vous donnons les outils numériques pour suivre chaque étape — au Cameroun comme depuis l'étranger.</p>
+<section class="hero-plan">
+<div class="wrap hplan">
+<div class="stack hp-txt">
+<p class="mono">Bureau d'études et entreprise de construction à Douala, depuis 2019</p>
+<h1 class="h1 hp-h">Nous achevons votre vision.</h1>
+<p class="lead">Faites glisser le curseur : le plan dessiné par nos architectes devient la maison. Nous la concevons, nous la construisons, et vous suivez chaque étape depuis votre téléphone, au Cameroun comme depuis l'étranger.</p>
 <div class="btn-row"><a class="btn btn-red" href="contact.html">Démarrer mon projet</a><a class="btn btn-ghost" href="boutique.html">Voir les plans prêts à construire</a></div>
-<div class="strip" style="margin-top:24px">
-<div><p class="mono">01</p><b>Architecture &amp; 3D</b></div><div><p class="mono">02</p><b>Génie civil</b></div><div><p class="mono">03</p><b>Électricité &amp; solaire</b></div><div><p class="mono">04</p><b>Logiciel de gestion BTP</b></div>
 </div>
+<figure class="sheet">
+<div class="sheet-in">
+<div class="ax ax-x" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
+<div class="ax ax-y" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+<div class="cmp" id="cmpBox">
+<img fetchpriority="high" src="img/d602-1.webp" srcset="img/d602-1-s.webp 800w, img/d602-1.webp 1600w" sizes="(max-width:900px) 100vw, 58vw" alt="Villa de standing KTI-D602, vue 3D" width="1600" height="900">
+<img class="cmp-plan" src="img/d602-dist_rdc.webp" srcset="img/d602-dist_rdc-s.webp 800w, img/d602-dist_rdc.webp 1500w" sizes="(max-width:900px) 100vw, 58vw" alt="Plan du rez-de-chaussée de la villa KTI-D602" width="1500" height="1058">
+<span class="cmp-line" aria-hidden="true"></span>
+</div>
+<figcaption class="cartouche"><span>Réf. KTI-D602</span><span>Villa de standing</span><a href="plan-d602.html">Voir ce plan</a></figcaption>
+</div>
+<div class="cmp-ctl"><label for="cmp">Plan</label><input id="cmp" type="range" min="0" max="100" value="50" aria-label="Passer du plan à la vue 3D"><span>Vue 3D</span></div>
+</figure>
 </div>
 </section>
 
 <section class="sec grid-bg">
 <div class="wrap split" style="align-items:center">
 <div class="stack">
-<p class="mono">// L'entreprise</p>
+<p class="mono">L'entreprise</p>
 <h2 class="h2">Tout projet sensé commence par l'architecture.</h2>
 <p class="lead">KLEIN TECH-INNOVATION est née de la conception architecturale. Nos clients nous confiaient leurs plans, puis nous demandaient de les réaliser : nous avons donc bâti une équipe capable d'aller du premier croquis jusqu'à la remise des clés.</p>
 <p class="lead">Aujourd'hui, nous réunissons sous un même toit la conception, les études, la construction, l'électricité et l'énergie solaire — et un logiciel développé sur nos propres chantiers pour tout piloter avec rigueur.</p>
@@ -76,7 +87,7 @@
 
 <section class="sec">
 <div class="wrap">
-<div class="sec-head"><div class="stack" style="gap:14px;max-width:640px"><p class="mono">// Nos expertises</p><h2 class="h2">Six métiers, une seule équipe.</h2></div><a href="expertises.html" style="font-weight:600">Toutes nos expertises →</a></div>
+<div class="sec-head"><div class="stack" style="gap:14px;max-width:640px"><p class="mono">Nos expertises</p><h2 class="h2">Six métiers, une seule équipe.</h2></div><a href="expertises.html" style="font-weight:600">Toutes nos expertises →</a></div>
 <div class="cards cards-compact">
 <a class="card feat" href="expertises.html#architecture" style="text-decoration:none;color:inherit"><p class="mono">01 / Phare</p><h3 class="h3" style="font-size:26px">Architecture &amp; vues 3D</h3><p class="d">Villas, duplex, immeubles. Rendus 3D photoréalistes et dossier de permis de bâtir.</p></a>
 <a class="card" href="expertises.html#etudes" style="text-decoration:none;color:inherit"><p class="mono">02</p><h3 class="h3" style="font-size:26px">Études &amp; devis</h3><p class="d">Structure, fondations, métré poste par poste et devis détaillé.</p></a>
@@ -90,7 +101,7 @@
 
 <section class="sec light">
 <div class="wrap stack" style="gap:34px">
-<p class="mono">// Notre méthode</p>
+<p class="mono">Notre méthode</p>
 <h2 class="h2" style="max-width:760px">De l'idée à la remise des clés, en cinq étapes maîtrisées.</h2>
 <div class="steps">
 <div><p class="n">01</p><b>Écoute &amp; terrain</b><p>Vos besoins, votre budget, votre parcelle.</p></div>
@@ -104,7 +115,7 @@
 
 <section class="sec">
 <div class="wrap">
-<div class="sec-head"><div class="stack" style="gap:14px"><p class="mono">// Boutique de plans</p><h2 class="h2">Prêts à construire, dès 50 000 FCFA.</h2></div><a href="boutique.html" style="font-weight:600">Toute la boutique →</a></div>
+<div class="sec-head"><div class="stack" style="gap:14px"><p class="mono">Boutique de plans</p><h2 class="h2">Prêts à construire, dès 50 000 FCFA.</h2></div><a href="boutique.html" style="font-weight:600">Toute la boutique →</a></div>
 <div class="products products-row">
 <article class="prod" data-slug="p301" data-cat="plain" data-price="50000" data-ch="3">
 <div class="im"><img src="img/p301-1.webp" srcset="img/p301-1-s.webp 800w, img/p301-1.webp 1600w" sizes="(max-width:760px) 100vw, 33vw" alt="Vue 3D — Villa 3 chambres avec suite parentale" loading="lazy" decoding="async" width="1600" height="900"><p class="mono tag">Plain-pied</p></div>
@@ -144,7 +155,7 @@
 <section class="sec grid-bg">
 <div class="wrap split">
 <div class="stack">
-<p class="mono">// Diaspora</p>
+<p class="mono">Diaspora</p>
 <h2 class="h2">Construisez au pays. Suivez tout depuis votre téléphone.</h2>
 <p class="lead">Canada, France, Belgique ou ailleurs : vous validez les plans à distance, vous voyez chaque dépense et chaque photo, vous signez les documents en ligne.</p>
 <a class="btn btn-red" href="diaspora.html" style="align-self:flex-start">Construire depuis l'étranger</a>
@@ -160,7 +171,7 @@
 <section class="sec">
 <div class="wrap split">
 <div class="stack">
-<div class="appid" style="max-width:none"><img src="img/app-icon-192.png" alt="Icône de l'application GESTION D'ENTREPRISE" width="64" height="64"><div><p class="mono">// Logiciel</p><b>GESTION D'ENTREPRISE</b></div></div>
+<div class="appid" style="max-width:none"><img src="img/app-icon-192.png" alt="Icône de l'application GESTION D'ENTREPRISE" width="64" height="64"><div><p class="mono">Logiciel</p><b>GESTION D'ENTREPRISE</b></div></div>
 <h2 class="h2">Le cockpit numérique des entreprises du BTP.</h2>
 <p class="lead">Nous l'avons créé pour piloter nos propres chantiers à distance. Aujourd'hui, il aide les entreprises de construction, d'électricité et de solaire à tout maîtriser depuis un téléphone.</p>
 <div class="btn-row"><a class="btn btn-gold" href="logiciel.html">Découvrir l'application</a><a class="btn btn-line" href="logiciel.html#journee">Une journée type</a></div>
@@ -176,7 +187,7 @@
 
 <section class="sec alt">
 <div class="wrap split">
-<div class="stack"><p class="mono">// Contact</p><h2 class="h2">Parlons de votre projet.</h2><p class="lead">Réponse rapide sur WhatsApp. Étude de besoin gratuite.</p></div>
+<div class="stack"><p class="mono">Contact</p><h2 class="h2">Parlons de votre projet.</h2><p class="lead">Réponse rapide sur WhatsApp. Étude de besoin gratuite.</p></div>
 <div class="btn-row"><a class="btn btn-wa" href="https://wa.me/237697928195?text=Bonjour%20KLEIN%20TECH-INNOVATION%2C%20j%27aimerais%20parler%20de%20mon%20projet%20%3A%20" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.6 1.9 3.4 3.6 4.1l1.2-1 1.7.8c-.2 1-1 1.6-2 1.6-2.7-.2-5.6-3-5.7-5.7 0-1 .6-1.8 1.6-2l.8 1.7z" fill="currentColor" stroke="none"/></svg>WhatsApp +237 6 97 92 81 95</a><a class="btn btn-line" href="contact.html">Formulaire de devis</a></div>
 </div>
 </section>
@@ -194,6 +205,6 @@
 </div>
 </footer>
 <a class="wa-float" href="https://wa.me/237697928195?text=Bonjour%20KLEIN%20TECH-INNOVATION%2C%20" rel="noopener" aria-label="Écrire sur WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5l-.6-.3z"/></svg></a>
-<script src="site.js?v=20261221-4" defer></script>
+<script src="site.js?v=20261221-5" defer></script>
 </body>
 </html>

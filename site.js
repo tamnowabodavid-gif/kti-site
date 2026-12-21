@@ -220,7 +220,7 @@
         if (!r || !r.ok) throw { msg: (r && r.err) || "L'envoi a échoué." };
         var resume = type === 'service' ? 'Bonjour KLEIN TECH-INNOVATION, je viens d\'envoyer une demande sur votre site (réf. ' + r.id + ') : ' + (o.service || '') + ', ' + (o.ville || '') + '.'
           : 'Bonjour, mon entreprise ' + o.entreprise + ' vient de s\'inscrire comme entreprise testeuse (réf. ' + r.id + ').';
-        form.innerHTML = '<div class="full stack" style="gap:12px"><p class="mono">// Demande envoyée</p><p style="font:700 24px \'Space Grotesk\',sans-serif">Merci, c\'est bien reçu.</p>' +
+        form.innerHTML = '<div class="full stack" style="gap:12px"><p class="mono">Demande envoyée</p><p style="font:800 24px Archivo,sans-serif">Merci, c\'est bien reçu.</p>' +
           '<p class="muted" style="line-height:1.6">Notre équipe vous répond rapidement, du lundi au samedi. Votre référence : <b style="color:var(--text)">' + esc(r.id) + '</b>.</p>' +
           '<a class="btn btn-wa" style="align-self:flex-start" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(resume) + '" rel="noopener">Nous prévenir sur WhatsApp</a></div>';
         form.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -230,4 +230,24 @@
       });
     });
   });
+})();
+
+/* Accueil : curseur plan / vue 3D */
+(function () {
+  var r = document.getElementById('cmp'), box = document.getElementById('cmpBox');
+  if (!r || !box) return;
+  var touche = false;
+  var set = function (v) { box.style.setProperty('--p', v + '%'); };
+  r.addEventListener('input', function () { touche = true; set(r.value); });
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var t0 = null;
+  set(92);
+  var pas = function (t) {
+    if (touche) return;
+    if (t0 === null) t0 = t;
+    var k = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - k, 3), v = Math.round(92 - 42 * e);
+    set(v); r.value = v;
+    if (k < 1) requestAnimationFrame(pas);
+  };
+  setTimeout(function () { requestAnimationFrame(pas); }, 400);
 })();
