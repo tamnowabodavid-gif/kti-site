@@ -251,3 +251,13 @@ a{color:var(--gold)}a:hover{color:var(--gold2)}
 /* Photos réelles de chantier */
 .gal-reel img{aspect-ratio:3/4}
 .gal .reel{position:absolute;top:12px;left:12px;background:#1E7A4C;color:#fff;border-radius:999px;padding:6px 10px;font-size:11px}
+/* Vidéos de conception */
+.vbox{position:relative;border-radius:16px;overflow:hidden;background:var(--card)}
+.v169{aspect-ratio:16/9}.v916{aspect-ratio:9/16}
+.vmain{max-width:900px;display:flex;flex-direction:column;gap:10px}
+.vmain figcaption,.short figcaption{font-weight:600;font-size:16px}
+.shorts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+.short{display:flex;flex-direction:column;gap:8px}
+.short .yt-play{width:56px;height:56px;margin:-28px 0 0 -28px}
+@media (max-width:900px){.shorts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -20px 0;padding:0 20px 8px}.short{flex:0 0 46%;scroll-snap-align:start}}
+@media (max-width:480px){.short{flex-basis:62%}}
