@@ -60,6 +60,19 @@
   function chiffres(t) { return String(t || '').replace(/\D/g, ''); }
   function telAff(t) { var d = chiffres(t); if (d.length === 12 && d.indexOf('237') === 0) return '+237 ' + d.slice(3, 4) + ' ' + d.slice(4, 6) + ' ' + d.slice(6, 8) + ' ' + d.slice(8, 10) + ' ' + d.slice(10); return t; }
   function prixHtml(o) { return fmt(o.prix) + ' FCFA' + (o.ancien ? '<s>' + fmt(o.ancien) + '</s>' : ''); }
+  // Données Google (JSON-LD) : on les garde alignées sur ce qui est affiché
+  var SITE = 'https://kleintechinnovation.com/';
+  function noindex() { if (document.querySelector('meta[name="robots"]')) return; var m = document.createElement('meta'); m.id = 'noidx'; m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m); }
+  function majProduit(o) {
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) {
+      try { var d = JSON.parse(s.textContent); } catch (e) { return; }
+      if (!d || d['@type'] !== 'Product' || !d.offers) return;
+      if (o.prix) d.offers.price = Math.round(+o.prix);
+      if (o.visible === false) d.offers.availability = 'https://schema.org/OutOfStock';
+      else if (o.visible === true) d.offers.availability = 'https://schema.org/InStock';
+      s.textContent = JSON.stringify(d);
+    });
+  }
   function imgUrl(x) { return /^(https?:|img\/)/.test(x) ? x : RELAIS + '/site/img/' + encodeURIComponent(x); }
   function appliquer(c) {
     if (!c || typeof c !== 'object') return;
@@ -92,6 +105,7 @@
       if (o.prix) document.querySelectorAll('[data-prix="' + slug + '"]').forEach(function (e) { e.innerHTML = prixHtml(o); });
       var f = document.querySelector('.fiche[data-plan="' + slug + '"]');
       if (f) {
+        majProduit(o);
         if (o.prix) { var t = document.querySelector('[data-prix-txt]'); if (t) t.textContent = fmt(o.prix) + ' FCFA';
           document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) { a.href = a.href.replace(/\(\d[\d%C2A0 ]*FCFA\)/, encodeURIComponent('(' + fmt(o.prix) + ' FCFA)')); }); }
         if (o.visible === false && !document.getElementById('planOff')) { var n = document.createElement('p'); n.id = 'planOff'; n.className = 'note'; n.style.cssText = 'color:#F08A8A;font-weight:600'; n.textContent = "Ce plan n'est plus proposé à la vente pour le moment. Contactez-nous pour un plan similaire.";
@@ -117,8 +131,18 @@
     if (pd) {
       var id = new URLSearchParams(location.search).get('id'), x = (c.nouveaux || []).filter(function (y) { return y.id === id; })[0];
       var set = function (k, h) { document.querySelectorAll('[data-d="' + k + '"]').forEach(function (e) { e.innerHTML = h; }); };
-      if (!x || x.visible === false) { pd.hidden = true; document.querySelector('[data-d="absent"]').hidden = false; return; }
+      if (!x || x.visible === false) { noindex(); pd.hidden = true; document.querySelector('[data-d="absent"]').hidden = false; return; }
       document.title = x.titre + ' — Réf. ' + x.ref + ' | KLEIN TECH-INNOVATION';
+      var ni = document.getElementById('noidx'); if (ni) ni.remove();
+      var url = SITE + 'plan.html?id=' + encodeURIComponent(x.id), lc = document.querySelector('link[rel="canonical"]'); if (lc) lc.href = url;
+      var md = document.querySelector('meta[name="description"]'); if (md && (x.pitch || x.spec)) md.content = String(x.pitch || x.spec);
+      if (!document.getElementById('ldDyn')) {
+        var ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ldDyn';
+        var im0 = imgUrl((x.imgs || [])[0] || 'img/d601-1.webp');
+        ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: x.titre, sku: x.ref, image: /^https?:/.test(im0) ? im0 : SITE + im0, description: String(x.pitch || x.spec || ''), brand: { '@type': 'Brand', name: 'KLEIN TECH-INNOVATION' },
+          offers: { '@type': 'Offer', price: Math.round(+x.prix || 0), priceCurrency: 'XAF', availability: 'https://schema.org/InStock', url: url } });
+        document.head.appendChild(ld);
+      }
       set('ref', esc(x.ref)); set('ref2', esc(x.ref)); set('type', esc((x.type || '') + ' · Réf. ' + (x.ref || ''))); set('titre', esc(x.titre)); set('prix', prixHtml(x)); set('prix2', fmt(x.prix) + ' FCFA'); set('pitch', esc(x.pitch || x.spec || ''));
       set('specs', (x.specs || []).map(function (s) { return '<p>' + esc(s[0]) + '</p><p>' + esc(s[1]) + '</p>'; }).join(''));
       var im = (x.imgs || []).map(imgUrl), v = document.getElementById('vue');
@@ -128,6 +152,8 @@
       var w = document.querySelector('[data-d="wa"]'); if (w) w.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Bonjour, je souhaite acheter le plan ' + x.ref + ' — ' + x.titre + ' (' + fmt(x.prix) + ' FCFA). Voici ma preuve de paiement :');
     }
   }
+  // Modèle de fiche sans plan choisi : Google ne doit pas l'indexer
+  if (document.getElementById('planDyn') && !new URLSearchParams(location.search).get('id')) noindex();
   try { var cache = JSON.parse(localStorage.getItem('kti_site') || 'null'); if (cache) appliquer(cache); } catch (e) {}
   fetch(RELAIS + '/site').then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
     if (!c) return; try { localStorage.setItem('kti_site', JSON.stringify(c)); } catch (e) {}
