@@ -231,3 +231,23 @@
     });
   });
 })();
+
+/* Accueil : curseur plan / vue 3D */
+(function () {
+  var r = document.getElementById('cmp'), box = document.getElementById('cmpBox');
+  if (!r || !box) return;
+  var touche = false;
+  var set = function (v) { box.style.setProperty('--p', v + '%'); };
+  r.addEventListener('input', function () { touche = true; set(r.value); });
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var t0 = null;
+  set(92);
+  var pas = function (t) {
+    if (touche) return;
+    if (t0 === null) t0 = t;
+    var k = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - k, 3), v = Math.round(92 - 42 * e);
+    set(v); r.value = v;
+    if (k < 1) requestAnimationFrame(pas);
+  };
+  setTimeout(function () { requestAnimationFrame(pas); }, 400);
+})();

@@ -79,6 +79,35 @@ a{color:var(--trait)}a:hover{color:#C9DDF5}
 }
 .page-head{padding:72px 0 56px;border-bottom:1px solid var(--line2)}
 
+/* Accueil : le plan devient la maison */
+.hero-plan{background:var(--bg)}
+.hplan{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:56px;padding-bottom:72px}
+.hp-txt{flex:1 1 380px;gap:24px;min-width:0}
+.hp-h{font-size:clamp(44px,6vw,82px);line-height:.95;font-variation-settings:'wdth' 125}
+.hp-txt .lead{max-width:520px}
+.sheet{flex:1.45 1 540px;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.sheet-in{position:relative;border:1px solid var(--line);border-radius:6px;padding:28px 28px 0 36px;background:var(--bg2)}
+.ax{position:absolute;display:flex;justify-content:space-between;font-size:12px;color:var(--trait);font-variation-settings:'wdth' 80}
+.ax-x{top:7px;left:36px;right:28px}
+.ax-y{top:28px;bottom:42px;left:13px;flex-direction:column;padding:4px 0}
+.cmp{--p:50%;position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:3px;background:#000}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .cmp-plan{background:#fff;filter:invert(1) hue-rotate(180deg) saturate(1.6) brightness(.95);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--red);box-shadow:0 0 18px var(--red)}
+.cartouche{display:flex;justify-content:flex-end;margin:0 -28px 0 -36px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.cartouche>*{padding:9px 14px;border-left:1px solid var(--line)}
+.cmp-ctl{display:flex;align-items:center;gap:16px;padding:0 4px;font-size:14px}
+.cmp-ctl label{color:var(--trait)}
+.cmp-ctl input{flex:1;-webkit-appearance:none;appearance:none;height:4px;background:var(--line);border-radius:2px;margin:20px 0}
+.cmp-ctl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--red);border:3px solid var(--text);cursor:ew-resize}
+.cmp-ctl input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--red);border:3px solid var(--text);cursor:ew-resize}
+@media (max-width:760px){
+  .hplan{padding-top:28px;padding-bottom:48px;gap:28px}
+  .sheet-in{padding:22px 10px 0 24px}
+  .ax-x{left:24px;right:10px;top:4px}.ax-y{left:7px;bottom:38px}
+  .cartouche{margin:0 -10px 0 -24px;font-size:12px}.cartouche>*{padding:8px 10px}
+}
+
 /* Bandeaux et cartes */
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:12px;overflow:hidden;max-width:980px}
 .strip>div{background:rgba(13,24,48,.92);padding:16px 18px}
