@@ -120,6 +120,8 @@
       document.querySelectorAll('.prod[data-slug="' + slug + '"]').forEach(function (el) {
         if (o.visible === false) el.setAttribute('data-off', ''); else el.removeAttribute('data-off');
         if (o.prix) el.setAttribute('data-price', o.prix);
+        if (o.titre) { var ht = el.querySelector('.bd h2.h3, .bd h3.h3'); if (ht) ht.textContent = o.titre; }
+        if (o.img3d && o.img3d.length) { var ci = el.querySelector('.im img'); if (ci) { ci.src = imgUrl(o.img3d[0]); ci.removeAttribute('srcset'); } }
       });
       if (o.prix) document.querySelectorAll('[data-prix="' + slug + '"]').forEach(function (e) { e.innerHTML = prixHtml(o); });
       var f = document.querySelector('.fiche[data-plan="' + slug + '"]');
@@ -127,6 +129,19 @@
         majProduit(o);
         if (o.prix) { var t = document.querySelector('[data-prix-txt]'); if (t) t.textContent = fmt(o.prix) + ' FCFA';
           document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) { a.href = a.href.replace(/\(\d[\d%C2A0 ]*FCFA\)/, encodeURIComponent('(' + fmt(o.prix) + ' FCFA)')); }); }
+        if (o.titre) { var h1 = f.querySelector('h1'); if (h1) h1.textContent = o.titre; document.title = o.titre + ' — Réf. ' + (f.getAttribute('data-ref') || '') + ' | KLEIN TECH-INNOVATION'; }
+        if (o.pitch) { var pp = f.querySelector('.info > p[style*="line-height"]'); if (pp) pp.textContent = o.pitch; }
+        if (o.specs && o.specs.length) { var sp = f.querySelector('.specs'); if (sp) sp.innerHTML = o.specs.map(function (s) { return '<p>' + esc(s[0]) + '</p><p>' + esc(s[1]) + '</p>'; }).join(''); }
+        if (o.img3d && o.img3d.length) {
+          var urls3 = o.img3d.map(imgUrl), vueEl = document.getElementById('vue');
+          if (vueEl) { vueEl.src = urls3[0]; vueEl.removeAttribute('srcset'); }
+          var th = f.querySelector('.thumbs');
+          if (th) {
+            th.innerHTML = urls3.map(function (u, i) { return '<button type="button" data-full="' + esc(u) + '"' + (i ? '' : ' aria-current="true"') + '><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join('');
+            th.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { vueEl.src = b.getAttribute('data-full'); th.querySelectorAll('button').forEach(function (x) { x.removeAttribute('aria-current'); }); b.setAttribute('aria-current', 'true'); }); });
+          }
+        }
+        if (o.img2d && o.img2d.length) { var dist = document.querySelector('.dist'); if (dist) { dist.src = imgUrl(o.img2d[0]); dist.removeAttribute('srcset'); } }
         if (o.visible === false && !document.getElementById('planOff')) { var n = document.createElement('p'); n.id = 'planOff'; n.className = 'note'; n.style.cssText = 'color:#F08A8A;font-weight:600'; n.textContent = "Ce plan n'est plus proposé à la vente pour le moment. Contactez-nous pour un plan similaire.";
           var inf = f.querySelector('.info'); if (inf) inf.insertBefore(n, inf.children[2] || null); document.querySelectorAll('a[href="#achat"]').forEach(function (a) { a.hidden = true; }); var ac = document.getElementById('achat'); if (ac) ac.hidden = true; }
       }
