@@ -106,6 +106,10 @@
     if (co.email) document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + co.email; if (a.textContent.indexOf('@') >= 0) a.textContent = co.email; });
     ['siege', 'bureau', 'momo', 'om'].forEach(function (k) { if (co[k]) document.querySelectorAll('[data-k="' + k + '"]').forEach(function (e) { e.textContent = co[k]; }); });
     if (co.horaires) document.querySelectorAll('[data-k="horaires"]').forEach(function (e) { e.innerHTML = esc(co.horaires).replace(/\n/g, '<br>'); });
+    // réseaux sociaux (pied de page)
+    var SOC = { facebook: 'facebook.com/kleintechinnovation', instagram: 'instagram.com/kleintechinnovation', tiktok: 'tiktok.com/@kleintechinnovation', linkedin: 'linkedin.com/company/kleintechinnovation', youtube: 'youtube.com/@kleintech-innovation172' };
+    var so = c.social || {};
+    Object.keys(SOC).forEach(function (k) { if (so[k]) document.querySelectorAll('a[href*="' + SOC[k] + '"]').forEach(function (a) { a.href = so[k]; }); });
     // bandeau d'annonce
     var an = c.annonce || {};
     if (an.on && an.texte && !document.getElementById('annonce')) {
