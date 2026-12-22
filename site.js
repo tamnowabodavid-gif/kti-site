@@ -159,6 +159,20 @@
         cat.insertBefore(a, sm);
       });
     }
+    // ordre des plans dans la boutique (facultatif)
+    if (cat) {
+      var ordreMap = {};
+      Object.keys(P).forEach(function (slug) { if (P[slug] && P[slug].ordre != null) ordreMap[slug] = +P[slug].ordre; });
+      (c.nouveaux || []).forEach(function (x) { if (x && x.ordre != null) ordreMap[x.id] = +x.ordre; });
+      if (Object.keys(ordreMap).length) {
+        var arr = Array.prototype.slice.call(cat.querySelectorAll('.prod'));
+        arr.sort(function (a, b) {
+          var oa = ordreMap[a.getAttribute('data-slug')], ob = ordreMap[b.getAttribute('data-slug')];
+          if (oa == null && ob == null) return 0; if (oa == null) return 1; if (ob == null) return -1; return oa - ob;
+        });
+        arr.forEach(function (el) { cat.insertBefore(el, sm); });
+      }
+    }
     if (window.ktiBoutique) window.ktiBoutique();
     // page d'un plan ajouté
     var pd = document.getElementById('planDyn');
