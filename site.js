@@ -135,7 +135,7 @@
           document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) { a.href = a.href.replace(/\(\d[\d%C2A0 ]*FCFA\)/, encodeURIComponent('(' + fmt(o.prix) + ' FCFA)')); }); }
         if (o.titre) { var h1 = f.querySelector('h1'); if (h1) h1.textContent = o.titre; document.title = o.titre + ' — Réf. ' + (f.getAttribute('data-ref') || '') + ' | KLEIN TECH-INNOVATION'; }
         if (o.pitch) { var pp = f.querySelector('.info > p[style*="line-height"]'); if (pp) pp.textContent = o.pitch; }
-        if (o.specs && o.specs.length) { var sp = f.querySelector('.specs'); if (sp) sp.innerHTML = o.specs.map(function (s) { return '<p>' + esc(s[0]) + '</p><p>' + esc(s[1]) + '</p>'; }).join(''); }
+        if (o.specs && o.specs.length) { var sp = f.querySelector('.specs'); if (sp) sp.innerHTML = o.specs.map(function (s) { return '<p>' + esc(s.l) + '</p><p>' + esc(s.v) + '</p>'; }).join(''); }
         if (o.img3d && o.img3d.length) {
           var urls3 = o.img3d.map(imgUrl), vueEl = document.getElementById('vue');
           if (vueEl) { vueEl.src = urls3[0]; vueEl.removeAttribute('srcset'); }
@@ -192,14 +192,14 @@
       }
     }
     // prix au m² par standing (boutique)
-    var pm2 = (c.prixm2 || []).filter(function (x) { return x && x[0] && x[1]; });
+    var pm2 = (c.prixm2 || []).filter(function (x) { return x && x.n && x.p; });
     if (pm2.length && cat) {
       var oldP = document.getElementById('prixm2'); if (oldP) oldP.remove();
       var hote = cat.closest('section');
       if (hote) {
         var secp = document.createElement('section'); secp.className = 'sec'; secp.id = 'prixm2';
         secp.innerHTML = '<div class="wrap"><div class="sec-head"><h2 class="h2" style="font-size:30px">Prix au m² pour un plan sur mesure.</h2></div><div class="products">' +
-          pm2.map(function (x) { return '<article class="card feat" style="padding:18px"><p class="mono">' + esc(x[0]) + '</p><p style="font:700 22px Archivo,sans-serif;margin-top:6px">' + fmt(x[1]) + ' FCFA/m²</p></article>'; }).join('') +
+          pm2.map(function (x) { return '<article class="card feat" style="padding:18px"><p class="mono">' + esc(x.n) + '</p><p style="font:700 22px Archivo,sans-serif;margin-top:6px">' + fmt(x.p) + ' FCFA/m²</p></article>'; }).join('') +
           '</div></div>';
         hote.parentNode.insertBefore(secp, hote.nextSibling);
       }
@@ -222,7 +222,7 @@
         document.head.appendChild(ld);
       }
       set('ref', esc(x.ref)); set('ref2', esc(x.ref)); set('type', esc((x.type || '') + ' · Réf. ' + (x.ref || ''))); set('titre', esc(x.titre)); set('prix', prixHtml(x)); set('prix2', fmt(x.prix) + ' FCFA'); set('pitch', esc(x.pitch || x.spec || ''));
-      set('specs', (x.specs || []).map(function (s) { return '<p>' + esc(s[0]) + '</p><p>' + esc(s[1]) + '</p>'; }).join(''));
+      set('specs', (x.specs || []).map(function (s) { return '<p>' + esc(s.l) + '</p><p>' + esc(s.v) + '</p>'; }).join(''));
       var im = (x.imgs || []).map(imgUrl), v = document.getElementById('vue');
       if (im[0]) { v.src = im[0]; v.alt = 'Vue 3D — ' + x.titre; }
       set('thumbs', im.map(function (u, i) { return '<button type="button" data-full="' + esc(u) + '"' + (i ? '' : ' aria-current="true"') + '><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join(''));
