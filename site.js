@@ -178,6 +178,32 @@
       }
     }
     if (window.ktiBoutique) window.ktiBoutique();
+    // témoignages clients (accueil)
+    var tem = (c.temoignages || []).filter(function (t) { return t && t.nom && t.texte; });
+    if (tem.length) {
+      var oldTem = document.getElementById('temoignages'); if (oldTem) oldTem.remove();
+      var main = document.getElementById('contenu');
+      if (main) {
+        var sec = document.createElement('section'); sec.className = 'sec alt'; sec.id = 'temoignages';
+        sec.innerHTML = '<div class="wrap"><div class="sec-head"><h2 class="h2" style="font-size:34px">Ils nous font confiance.</h2></div><div class="products">' +
+          tem.map(function (t) { return '<article class="card" style="padding:20px"><p style="color:var(--soft);line-height:1.6">\u201c' + esc(t.texte) + '\u201d</p><p class="mono" style="margin-top:10px">' + esc(t.nom) + (t.ville ? ' · ' + esc(t.ville) : '') + '</p></article>'; }).join('') +
+          '</div></div>';
+        main.appendChild(sec);
+      }
+    }
+    // prix au m² par standing (boutique)
+    var pm2 = (c.prixm2 || []).filter(function (x) { return x && x[0] && x[1]; });
+    if (pm2.length && cat) {
+      var oldP = document.getElementById('prixm2'); if (oldP) oldP.remove();
+      var hote = cat.closest('section');
+      if (hote) {
+        var secp = document.createElement('section'); secp.className = 'sec'; secp.id = 'prixm2';
+        secp.innerHTML = '<div class="wrap"><div class="sec-head"><h2 class="h2" style="font-size:30px">Prix au m² pour un plan sur mesure.</h2></div><div class="products">' +
+          pm2.map(function (x) { return '<article class="card feat" style="padding:18px"><p class="mono">' + esc(x[0]) + '</p><p style="font:700 22px Archivo,sans-serif;margin-top:6px">' + fmt(x[1]) + ' FCFA/m²</p></article>'; }).join('') +
+          '</div></div>';
+        hote.parentNode.insertBefore(secp, hote.nextSibling);
+      }
+    }
     // page d'un plan ajouté
     var pd = document.getElementById('planDyn');
     if (pd) {
