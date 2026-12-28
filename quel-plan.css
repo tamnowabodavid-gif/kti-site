@@ -1,0 +1,41 @@
+/* Outil « Quel plan pour mon terrain ? » */
+.qp-top{padding:48px 0 56px}
+.qp-intro{margin-bottom:28px}
+.qp-intro .h1{font-size:clamp(34px,5vw,56px);max-width:1000px}
+.qp-tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.qp-tool .form{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.qp-tool .field{justify-content:flex-end}
+.qp-tool .field input,.qp-tool .field select{width:100%;min-width:0;min-height:50px;font-size:16px}
+.qp-err{color:#F08A8A}
+.qp-plan{display:flex;flex-direction:column;gap:10px;min-height:320px}
+.qp-plan svg{flex:1;width:100%;min-height:300px}
+.qp-plan figcaption{text-align:center;color:var(--soft)}
+.t-sol{fill:rgba(143,184,232,.08);stroke:var(--trait);stroke-width:1.5}
+.t-bat{fill:var(--gold);fill-opacity:.9}
+.t-rue{stroke:var(--red2);stroke-width:4}
+.t-txt{fill:var(--text);font:600 14px var(--font);text-anchor:middle}
+.t-pt{fill:var(--soft);font:500 13px var(--font);text-anchor:middle}
+.t-in{fill:#0A1324;font:700 13px var(--font);text-anchor:middle}
+.qp-res{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.qp-res .h2,.qp-h{font-size:clamp(26px,3.4vw,38px)}
+.qp-res p{margin-top:8px}
+.qp-res h2:focus{outline:none}
+.qp-h{margin-top:56px}
+.qp-p{margin:8px 0 22px}
+.qp-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.qp-fit{display:none;align-items:center;gap:14px}
+#resultats .qp-fit{display:flex}
+.qp-mini{flex:none;width:84px;height:84px}
+.qp-why{font-size:15px;line-height:1.45;font-weight:600}
+.qp-bud{display:flex;flex-direction:column;font-size:14px;color:var(--muted)}
+.qp-bud b{font-size:18px;color:var(--text)}
+.qp-lab{flex-basis:100%;font-size:14px;color:var(--muted);margin-bottom:-8px}
+.qp-avis{margin-top:36px;max-width:1000px}
+@media (max-width:860px){
+  .qp-top{padding:32px 0 40px}
+  .qp-tool{grid-template-columns:minmax(0,1fr)}
+  .qp-tool .form{padding:20px}
+  .qp-plan,.qp-plan svg{min-height:260px}
+  .qp-res .btn{width:100%}
+  .qp-res .btn-row{width:100%}
+}
